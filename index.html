@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year 2026 Countdown</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Main Countdown Phase */
+        .countdown-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            transition: opacity 0.5s;
+        }
+
+        .gold-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #ffd700, #ffed4e);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        .title {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s infinite;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 2rem;
+            z-index: 10;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .time-display {
+            display: flex;
+            gap: clamp(1rem, 3vw, 3rem);
+            z-index: 10;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 1rem;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 215, 0, 0.1);
+            padding: clamp(1rem, 3vw, 2rem);
+            border-radius: 20px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3), inset 0 0 20px rgba(255, 215, 0, 0.1);
+            backdrop-filter: blur(10px);
+            min-width: clamp(100px, 20vw, 150px);
+        }
+
+        .time-value {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            color: #ffed4e;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        .glow-ring {
+            position: absolute;
+            width: clamp(300px, 60vw, 600px);
+            height: clamp(300px, 60vw, 600px);
+            border: 3px solid #ffd700;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+
+        /* Final 10 Seconds Phase */
+        .final-countdown {
+            display: none;
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #1a0a00, #000);
+            z-index: 100;
+        }
+
+        .final-countdown.active {
+            display: flex;
+        }
+
+        .big-number {
+            font-size: clamp(8rem, 25vw, 20rem);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ffd700, #ff6b6b);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: finalShimmer 0.5s infinite, bounce 0.5s;
+            text-shadow: 0 0 100px rgba(255, 107, 107, 0.8);
+        }
+
+        @keyframes finalShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .final-text {
+            position: absolute;
+            bottom: 15%;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            color: #ffd700;
+            animation: blink 1s infinite;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.3; }
+        }
+
+        /* Celebration Phase */
+        .celebration {
+            display: none;
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            z-index: 200;
+        }
+
+        .celebration.active {
+            display: flex;
+        }
+
+        .celebration-title {
+            font-size: clamp(3rem, 12vw, 6rem);
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #fff, #ffd700, #fff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: celebrateShimmer 2s infinite, scaleIn 1s;
+            text-shadow: 0 0 60px rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        @keyframes celebrateShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .celebration-subtitle {
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            color: #ffd700;
+            margin-top: 2rem;
+            animation: fadeInUp 1.5s;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        @keyframes fadeInUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: fireworkExplode 1s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(40); opacity: 0; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        .message {
+            font-size: clamp(1rem, 3vw, 2rem);
+            color: #fff;
+            margin-top: 3rem;
+            text-align: center;
+            animation: fadeInUp 2s;
+            padding: 0 2rem;
+            max-width: 90%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Countdown Phase -->
+    <div class="countdown-container" id="mainCountdown">
+        <div class="gold-particles" id="particles"></div>
+        <div class="glow-ring"></div>
+        <div class="glow-ring" style="animation-delay: 2s;"></div>
+        <h1 class="title">NEW YEAR 2026</h1>
+        <div class="time-display">
+            <div class="time-unit">
+                <div class="time-value" id="days">00</div>
+                <div class="time-label">Days</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-value" id="hours">00</div>
+                <div class="time-label">Hours</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-value" id="minutes">00</div>
+                <div class="time-label">Minutes</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-value" id="seconds">00</div>
+                <div class="time-label">Seconds</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final 10 Seconds Phase -->
+    <div class="final-countdown" id="finalCountdown">
+        <div class="big-number" id="bigNumber">10</div>
+        <div class="final-text">GET READY!</div>
+    </div>
+
+    <!-- Celebration Phase -->
+    <div class="celebration" id="celebration">
+        <h1 class="celebration-title">HAPPY NEW YEAR!</h1>
+        <h2 class="celebration-subtitle">✨ 2026 ✨</h2>
+        <p class="message">Wishing you an amazing year ahead filled with joy, success, and wonderful moments!</p>
+    </div>
+
+    <script>
+        // Create gold particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = Math.random() * 5 + 5 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Countdown logic
+        const targetDate = new Date('2026-01-01T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Final 10 seconds
+            if (distance > 0 && distance <= 10000 && days === 0 && hours === 0 && minutes === 0) {
+                document.getElementById('mainCountdown').style.display = 'none';
+                document.getElementById('finalCountdown').classList.add('active');
+                document.getElementById('bigNumber').textContent = seconds;
+            }
+
+            // Celebration
+            if (distance <= 0) {
+                document.getElementById('finalCountdown').classList.remove('active');
+                document.getElementById('celebration').classList.add('active');
+                createFireworks();
+                createConfetti();
+                clearInterval(countdownInterval);
+            }
+        }
+
+        function createFireworks() {
+            setInterval(() => {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const firework = document.createElement('div');
+                        firework.className = 'firework';
+                        firework.style.left = Math.random() * 100 + '%';
+                        firework.style.top = Math.random() * 100 + '%';
+                        const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ff69b4', '#00ff00'];
+                        firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        document.getElementById('celebration').appendChild(firework);
+                        setTimeout(() => firework.remove(), 1000);
+                    }, i * 200);
+                }
+            }, 1000);
+        }
+
+        function createConfetti() {
+            setInterval(() => {
+                for (let i = 0; i < 10; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ff69b4'][Math.floor(Math.random() * 4)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.getElementById('celebration').appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }
+            }, 500);
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 100);
+        updateCountdown();
+    </script>
+</body>
+</html>
